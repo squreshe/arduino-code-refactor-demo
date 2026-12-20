@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "Saad Qureshi",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_red", "top": -130, "left": 90, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led_yellow", "top": -130, "left": 130, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led_green", "top": -130, "left": 170, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_walk", "top": -130, "left": 240, "attrs": { "color": "white" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -60, "left": 80, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": -60, "left": 120, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": -60, "left": 160, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r4", "top": -60, "left": 230, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": -120, "left": 310, "attrs": { "color": "green", "label": "WALK" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -150, "left": 400, "attrs": { "volume": "0.2" } }
+  ],
+  "connections": [
+    [ "uno:13", "r1:2", "red", [] ],
+    [ "r1:1", "led_red:A", "red", [] ],
+    [ "led_red:C", "uno:GND.1", "black", [] ],
+    [ "uno:12", "r2:2", "orange", [] ],
+    [ "r2:1", "led_yellow:A", "orange", [] ],
+    [ "led_yellow:C", "uno:GND.1", "black", [] ],
+    [ "uno:11", "r3:2", "green", [] ],
+    [ "r3:1", "led_green:A", "green", [] ],
+    [ "led_green:C", "uno:GND.1", "black", [] ],
+    [ "uno:10", "r4:2", "white", [] ],
+    [ "r4:1", "led_walk:A", "white", [] ],
+    [ "led_walk:C", "uno:GND.1", "black", [] ],
+    [ "btn1:1.l", "uno:2", "blue", [] ],
+    [ "btn1:2.l", "uno:GND.2", "black", [] ],
+    [ "bz1:2", "uno:8", "purple", [] ],
+    [ "bz1:1", "uno:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}
